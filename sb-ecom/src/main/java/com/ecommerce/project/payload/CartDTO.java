@@ -10,10 +10,8 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class CartDto {
-
-    private  Long  CardId;
-    private Double  totalPrice =0.0;
-    private List<ProductDTO> productDTOS = new ArrayList<>();
-
+public class CartDTO {
+    private Long cartId;
+    private Double totalPrice = 0.0;
+    private List<ProductDTO> products = new ArrayList<>();
 }

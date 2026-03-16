@@ -29,47 +29,35 @@ public class JwtUtils {
     private int jwtExpirationMs;
 
     @Value("${spring.ecom.app.jwtCookieName}")
-    private  String jwtCookies;
+    private String jwtCookie;
 
-//    public String getJwtFromHeader(HttpServletRequest request) {
-//        String bearerToken = request.getHeader("Authorization");
-//        logger.debug("Authorization Header: {}", bearerToken);
-//        if (bearerToken != null && bearerToken.startsWith("Bearer ")) {
-//            return bearerToken.substring(7); // Remove Bearer prefix
-//        }
-//        return null;
-//    }
-    public  String  getJwtfromCookies(HttpServletRequest request){
-        Cookie cookie= WebUtils.getCookie( request,jwtCookies);
-        if(cookie !=null){
-            return  cookie.getValue();
-        }else{
-            return  null;
+    public String getJwtFromCookies(HttpServletRequest request) {
+        Cookie cookie = WebUtils.getCookie(request, jwtCookie);
+        if (cookie != null) {
+            return cookie.getValue();
+        } else {
+            return null;
         }
-
     }
 
-
-  // genratring the cookies
-
-    public ResponseCookie genrateJwtCookie(UserDetailsImpl userDetails){
-        String jwt=  generateTokenFromUsername(userDetails.getUsername());
-        ResponseCookie cookie= ResponseCookie.from(jwtCookies,jwt)
+    public ResponseCookie generateJwtCookie(UserDetailsImpl userPrincipal) {
+        String jwt = generateTokenFromUsername(userPrincipal.getUsername());
+        ResponseCookie cookie = ResponseCookie.from(jwtCookie, jwt)
                 .path("/api")
-                .maxAge(24*60*60)
+                .maxAge(24 * 60 * 60)
                 .httpOnly(false)
                 .build();
-        return  cookie;
+        return cookie;
     }
-    public ResponseCookie genrateCleanCookie(){
-        ResponseCookie cookie= ResponseCookie.from(jwtCookies,null)
+
+    public ResponseCookie getCleanJwtCookie() {
+        ResponseCookie cookie = ResponseCookie.from(jwtCookie, null)
                 .path("/api")
                 .build();
-        return  cookie;
+        return cookie;
     }
 
     public String generateTokenFromUsername(String username) {
-//        String username = userDetails.getUsername();
         return Jwts.builder()
                 .subject(username)
                 .issuedAt(new Date())

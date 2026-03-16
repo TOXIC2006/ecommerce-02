@@ -1,42 +1,29 @@
 package com.ecommerce.project.model;
 
-
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import jakarta.websocket.OnMessage;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Data
-@AllArgsConstructor
+@Table(name = "cart_items")
 @NoArgsConstructor
-@Table(name="cartItem")
+@AllArgsConstructor
 public class CartItem {
-
     @Id
-    @GeneratedValue( strategy =  GenerationType.IDENTITY)
-    private  Long cartItemID;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long cartItemId;
 
-     @ManyToOne
-     @JoinColumn(name = "Cart_id")
-     private   Cart cart;
+    @ManyToOne
+    @JoinColumn(name = "cart_id")
+    private Cart cart;
 
-     @ManyToOne
-     @JoinColumn(name="product_id")
-     private  Product product;
+    @ManyToOne
+    @JoinColumn(name = "product_id")
+    private Product product;
 
-     private  double discount;
-
-     @NotBlank( message = " it should not be blank")
-     @Size(min=1  )
-     private double quantity;
-
-    @NotBlank( message = " it should not be blank")
-    @Size(min=1 )
-     private  double  productPrice;
-
-
+    private Integer quantity;
+    private double discount;
+    private double productPrice;
 }
