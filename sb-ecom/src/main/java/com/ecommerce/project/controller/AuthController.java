@@ -52,8 +52,7 @@ public class AuthController {
         Authentication authentication;
         try {
             authentication = authenticationManager
-                    .authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getUsername(),
-                            loginRequest.getPassword()));
+                    .authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword()));
         } catch (AuthenticationException exception) {
             Map<String, Object> map = new HashMap<>();
             map.put("message", "Bad credentials");
@@ -65,16 +64,18 @@ public class AuthController {
 
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 
-        ResponseCookie jwtCookie = jwtUtils.genrateJwtCookie(userDetails);
+        ResponseCookie jwtCookie = jwtUtils.generateJwtCookie(userDetails);
 
         List<String> roles = userDetails.getAuthorities().stream()
                 .map(item -> item.getAuthority())
                 .collect(Collectors.toList());
 
         UserInfoResponse response = new UserInfoResponse(userDetails.getId(),
-                userDetails.getUsername(), roles,jwtCookie.toString());
+                userDetails.getUsername(), roles, jwtCookie.toString());
 
-        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE,jwtCookie.toString()).body(response);
+        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE,
+                jwtCookie.toString())
+                .body(response);
     }
 
     @PostMapping("/signup")
@@ -129,17 +130,18 @@ public class AuthController {
     }
 
     @GetMapping("/username")
-    public  String currentusername(Authentication authentication){
-        if(authentication!=null){
+    public String currentUserName(Authentication authentication){
+        if (authentication != null)
             return authentication.getName();
-        }else{
-            return null;
-        }
+        else
+            return "";
     }
 
+
     @GetMapping("/user")
-    public  ResponseEntity<UserInfoResponse> currentuserDetails(Authentication authentication){
-        UserDetailsImpl userDetails= (UserDetailsImpl)  authentication.getPrincipal();
+    public ResponseEntity<?> getUserDetails(Authentication authentication){
+        UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
         List<String> roles = userDetails.getAuthorities().stream()
                 .map(item -> item.getAuthority())
                 .collect(Collectors.toList());
@@ -147,17 +149,14 @@ public class AuthController {
         UserInfoResponse response = new UserInfoResponse(userDetails.getId(),
                 userDetails.getUsername(), roles);
 
-        return ResponseEntity.ok(response);
-
-
+        return ResponseEntity.ok().body(response);
     }
 
-    @PostMapping("/singout")
-    public  ResponseEntity<?> singoutUser(){
-         ResponseCookie cookie= jwtUtils.genrateCleanCookie();
-
+    @PostMapping("/signout")
+    public ResponseEntity<?> signoutUser(){
+        ResponseCookie cookie = jwtUtils.getCleanJwtCookie();
         return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE,
                         cookie.toString())
-                .body(   new MessageResponse("you have sing-out"));
+                .body(new MessageResponse("You've been signed out!"));
     }
 }
