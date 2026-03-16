@@ -11,19 +11,13 @@ import com.ecommerce.project.repositories.CartItemRepository;
 import com.ecommerce.project.repositories.CartRepository;
 import com.ecommerce.project.repositories.ProductRepository;
 import com.ecommerce.project.util.AuthUtil;
-<<<<<<< HEAD
-=======
 import jakarta.transaction.Transactional;
->>>>>>> safe-01
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-<<<<<<< HEAD
-=======
 import java.util.stream.Collectors;
->>>>>>> safe-01
 import java.util.stream.Stream;
 
 @Service
@@ -96,8 +90,6 @@ public class CartServiceImpl implements CartService{
         return cartDTO;
     }
 
-<<<<<<< HEAD
-=======
     @Override
     public List<CartDTO> getAllCarts() {
         List<Cart> carts = cartRepository.findAll();
@@ -207,7 +199,6 @@ public class CartServiceImpl implements CartService{
     }
 
 
->>>>>>> safe-01
     private Cart createCart() {
         Cart userCart  = cartRepository.findCartByEmail(authUtil.loggedInEmail());
         if(userCart != null){
@@ -221,8 +212,6 @@ public class CartServiceImpl implements CartService{
 
         return newCart;
     }
-<<<<<<< HEAD
-=======
 
 
     @Transactional
@@ -271,5 +260,4 @@ public class CartServiceImpl implements CartService{
         cartItem = cartItemRepository.save(cartItem);
     }
 
->>>>>>> safe-01
 }
