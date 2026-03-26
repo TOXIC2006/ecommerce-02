@@ -42,8 +42,13 @@ Other: Spring Data JPA, Hibernate
 src/main/java/com/yourapp/
 │
 ├── controller     # REST controllers
+
 ├── service        # Business logic
+
 ├── repository     # Database access layer
+
 ├── model/entity   # Data models
+
 ├── dto            # Data transfer objects
+
 └── config         # Security & app configs
